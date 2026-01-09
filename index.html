@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>One-Click Portfolio Generator</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+
+
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>One-Click Portfolio</h1>
+          <p class="sub">Answer 5 questions, pick a template, customize, then open your portfolio site.</p>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </header>
+
+    <!-- STEP 1 -->
+    <section id="step-1" class="step">
+      <h2>1) Your Info</h2>
+
+      <form id="info-form" autocomplete="off">
+        <div class="grid">
+          <label>
+            Full Name
+            <input type="text" id="fullName" required placeholder="Jane Doe">
+          </label>
+
+          <label>
+            Role / Title
+            <input type="text" id="role" required placeholder="Frontend Developer">
+          </label>
+        </div>
+
+        <label>
+          Short Bio (1–2 sentences)
+          <textarea id="bio" rows="3" maxlength="300" placeholder="A concise bio..."></textarea>
+        </label>
+
+        <label>
+          Skills (comma-separated)
+          <input type="text" id="skills" placeholder="JavaScript, HTML, CSS">
+        </label>
+
+        <div id="projects-section" class="projects">
+          <div class="projects-header">
+            <strong>Projects</strong>
+            <button type="button" id="add-project" class="btn soft">+ Add Project</button>
+          </div>
+
+          <div id="projects-list"></div>
+          <p class="hint">Tip: Add at least one project to make the portfolio feel “real”.</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="to-templates" class="btn primary">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step-2" class="step hidden">
+      <h2>2) Choose a Template</h2>
+
+      <div class="templates">
+        <button class="template-card" type="button" data-template="minimal" aria-label="Select Minimal template">
+          <div class="thumb t-minimal">
+            <div class="mini-hero"></div>
+            <div class="mini-line w-70"></div>
+            <div class="mini-line w-55"></div>
+            <div class="mini-grid">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="template-meta">
+            <div class="template-title">Minimal</div>
+            <div class="template-desc">Clean, light, typography-forward</div>
+          </div>
+        </button>
+
+        <button class="template-card" type="button" data-template="dark" aria-label="Select Dark Tech template">
+          <div class="thumb t-dark">
+            <div class="mini-hero"></div>
+            <div class="mini-line w-70"></div>
+            <div class="mini-line w-55"></div>
+            <div class="mini-grid">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="template-meta">
+            <div class="template-title">Dark Tech</div>
+            <div class="template-desc">Dark mode, modern accents</div>
+          </div>
+        </button>
+
+        <button class="template-card" type="button" data-template="creative" aria-label="Select Creative template">
+          <div class="thumb t-creative">
+            <div class="mini-hero"></div>
+            <div class="mini-line w-70"></div>
+            <div class="mini-line w-55"></div>
+            <div class="mini-grid">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="template-meta">
+            <div class="template-title">Creative</div>
+            <div class="template-desc">Gradient, playful layout</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="form-actions">
+        <button id="back-to-info" class="btn soft" type="button">Back</button>
+        <button id="to-customize" class="btn primary" type="button" disabled>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step-3" class="step hidden">
+      <h2>3) Customize + Generate</h2>
+
+      <div class="customize-wrap">
+        <aside class="controls">
+          <!-- Styles -->
+          <div class="control-group">
+            <label>
+              Primary color
+              <input type="color" id="primaryColor" value="#4f46e5">
+            </label>
+
+            <label>
+              Background color
+              <input type="color" id="bgColor" value="#ffffff">
+            </label>
+
+            <label>
+              Text color
+              <input type="color" id="textColor" value="#0f172a">
+            </label>
+
+            <label>
+              Muted text color
+              <input type="color" id="mutedColor" value="#667085">
+            </label>
+
+            <label>
+              Font
+              <select id="fontSelect">
+                <option value="Inter, sans-serif">Inter (Modern)</option>
+                <option value="Montserrat, sans-serif">Montserrat (Geometric)</option>
+                <option value="'Playfair Display', serif">Playfair Display (Serif)</option>
+              </select>
+            </label>
+
+            <label>
+              Layout width
+              <select id="layoutWidth">
+                <option value="narrow">Narrow</option>
+                <option value="normal" selected>Normal</option>
+                <option value="wide">Wide</option>
+              </select>
+            </label>
+
+            <label>
+              Hero style
+              <select id="heroStyle">
+                <option value="gradient" selected>Gradient</option>
+                <option value="solid">Solid</option>
+                <option value="outline">Outline</option>
+              </select>
+            </label>
+
+            <label>
+              Section spacing
+              <select id="spacing">
+                <option value="compact">Compact</option>
+                <option value="normal" selected>Normal</option>
+              </select>
+            </label>
+
+            <label>
+              Card style
+              <select id="cardStyle">
+                <option value="rounded" selected>Rounded</option>
+                <option value="sharp">Sharp</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Contact Settings -->
+          <div class="control-group">
+            <h3 class="panel-title">Contact Settings</h3>
+
+            <label>Email
+              <input type="text" id="contactEmail" placeholder="you@email.com">
+            </label>
+
+            <label>Phone
+              <input type="text" id="contactPhone" placeholder="+389 ...">
+            </label>
+
+            <label>LinkedIn
+              <input type="text" id="contactLinkedin" placeholder="https://linkedin.com/in/...">
+            </label>
+
+            <label>GitHub
+              <input type="text" id="contactGithub" placeholder="https://github.com/...">
+            </label>
+
+            <label>Location
+              <input type="text" id="contactLocation" placeholder="Tetovo, North Macedonia">
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Manage Projects -->
+          <div class="control-group">
+            <h3 class="panel-title">Manage Projects</h3>
+            <button type="button" class="btn soft" id="add-project-3">+ Add Project</button>
+            <div id="projects-editor-3"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Actions -->
+          <div class="control-actions">
+            <button id="open-portfolio" class="btn primary" type="button">Open Portfolio Site</button>
+
+            <div class="split">
+              <button id="edit-info" class="btn soft" type="button">Edit Info</button>
+              <button id="switch-template" class="btn soft" type="button">Switch Template</button>
+            </div>
+
+            <button id="reset-portfolio" class="btn danger" type="button">Reset Portfolio</button>
+          </div>
+        </aside>
+
+        <section class="preview">
+          <div class="preview-head">
+            <div class="pill">Live Preview</div>
+            <div class="muted">Scroll inside the preview and click navbar links.</div>
+          </div>
+          <div id="live-preview" class="portfolio-root">Live preview will appear here.</div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <small>HTML • CSS • Vanilla JavaScript • Responsive • No frameworks</small>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
